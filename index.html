@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ara's Birthday Surprise</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;700&display=swap');
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #add8e6, #bde0f0, #a4d4ea);
+      background-size: 400% 400%;
+      animation: gradientShift 20s ease infinite;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+      transition: background 0.5s ease;
+    }
+
+    @keyframes gradientShift {
+      0%{background-position:0% 50%}
+      50%{background-position:100% 50%}
+      100%{background-position:0% 50%}
+    }
+
+    h1,h2 {
+      margin: 0;
+      font-family: 'Great Vibes', cursive;
+      text-align: center;
+      z-index: 1;
+      color: #ffffff;
+      text-shadow:
+        -2px -2px 0 #053c5e,
+        2px -2px 0 #053c5e,
+        -2px 2px 0 #053c5e,
+        2px 2px 0 #053c5e,
+        0 0 10px rgba(173,216,230,0.9),
+        0 0 20px rgba(173,216,230,0.7);
+      transition: transform 0.5s ease, font-size 0.5s ease, opacity 0.5s ease;
+    }
+
+    h1 {font-size:5.5rem;}
+    h2 {font-size:4.5rem;margin:5px 0 30px;}
+
+    .grow {transform: scale(1.1);}
+    .shrink {transform: scale(0.8); font-size: 2.5rem;}
+
+    #startBtn {
+      padding: 16px 40px;
+      background-color: #7ec8e3;
+      border: none;
+      border-radius: 40px;
+      font-size: 1.7rem;
+      font-weight: bold;
+      color: white;
+      cursor: pointer;
+      transition: opacity 0.5s ease, transform 0.3s ease, background-color 0.3s ease;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+      z-index: 1;
+    }
+    #startBtn:hover {
+      transform: scale(1.1);
+      background-color: #5fb7db;
+    }
+
+    .grid {
+      display: none;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 40px;
+      width: 85%;
+      height: 65%;
+      margin-top: 20px;
+      z-index: 1;
+      opacity: 1;
+      transition: opacity 0.5s ease;
+    }
+
+    .square {
+      background: rgba(255,255,255,0.95);
+      border-radius: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-weight: bold;
+      transition: opacity 0.5s ease, transform 0.3s ease, box-shadow 0.3s ease;
+      padding: 15px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+      font-size: 1.4rem;
+    }
+    .square:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+    }
+
+    .square-icon {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+    }
+    .square-name {
+      font-size: 1.4rem;
+      margin-top: 10px;
+      text-align: center;
+      color:#053c5e;
+    }
+
+    .content {
+      display: none;
+      margin-top: 20px;
+      text-align: center;
+      z-index: 1;
+      color:#053c5e;
+    }
+
+    .falling {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .falling span {
+      position: absolute;
+      display: block;
+      font-size: 40px;
+      animation: fall 15s linear infinite;
+      color: navy;
+    }
+    @keyframes fall {
+      0% {transform: translateY(-10vh) rotate(0deg);}
+      100% {transform: translateY(110vh) rotate(360deg);}
+    }
+
+    /* Cake styles */
+    .cake-container {
+      position: relative;
+      width: 300px;
+      height: 250px;
+      margin: 40px auto;
+    }
+
+    .plate, .layer, .icing {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      opacity: 0;
+    }
+    .plate {
+      bottom: 0;
+      width: 260px;
+      height: 20px;
+      background: #ddd;
+      border-radius: 10px;
+      animation: show 0.5s forwards 0.2s;
+    }
+    .layer1 {
+      bottom: 20px;
+      width: 200px;
+      height: 50px;
+      background: #d2691e;
+      border-radius: 10px;
+      animation: show 0.5s forwards 0.7s;
+    }
+    .layer2 {
+      bottom: 70px;
+      width: 160px;
+      height: 40px;
+      background: #cd853f;
+      border-radius: 10px;
+      animation: show 0.5s forwards 1.2s;
+    }
+    .icing {
+      bottom: 110px;
+      width: 170px;
+      height: 20px;
+      background: pink;
+      border-radius: 15px;
+      animation: show 0.5s forwards 1.7s;
+    }
+    .candles {
+      position: absolute;
+      bottom: 130px;
+      left: 50%;
+      width: 170px;
+      height: 30px;
+      transform: translateX(-50%);
+      display: flex;
+      justify-content: space-between;
+      opacity: 0;
+      animation: show 0.5s forwards 2.2s;
+    }
+    .candle {
+      width: 5px;
+      height: 25px;
+      background: #2e8b57;
+      position: relative;
+      border-radius: 2px;
+    }
+    .candle::after {
+      content: "";
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 6px;
+      height: 6px;
+      background: gold;
+      border-radius: 50%;
+      animation: flicker 0.5s infinite alternate;
+    }
+    @keyframes show {
+      from {opacity: 0; transform: translate(-50%,20px);}
+      to {opacity: 1; transform: translate(-50%,0);}
+    }
+    @keyframes flicker {
+      from {transform: translateX(-50%) scaleY(1);}
+      to {transform: translateX(-50%) scaleY(1.2);}
+    }
+
+    /* bubbly text */
+    .bubbly {
+      font-family: 'Great Vibes', cursive;
+      font-size: 4rem;
+      text-align: center;
+      color: #053c5e;
+      text-shadow:
+        0 0 10px rgba(255,255,255,0.9),
+        0 0 20px rgba(173,216,230,0.7);
+      margin-bottom: 20px;
+      animation: fadeIn 0.6s ease forwards;
+    }
+    @keyframes fadeIn {
+      from {opacity:0;transform:scale(0.8);}
+      to {opacity:1;transform:scale(1);}
+    }
+
+    /* override only cake heading */
+    #cake .bubbly {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 3rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="falling" id="falling"></div>
+
+  <h1 id="hiAra">Hi Ara</h1>
+  <h2 id="happyBday">Happy Birthday!</h2>
+  <button id="startBtn">Start</button>
+
+  <div class="grid" id="grid">
+    <div class="square" data-target="cake">
+      <div class="square-icon">🎂</div>
+      <div class="square-name">Birthday Cake</div>
+    </div>
+    <div class="square" data-target="messages">
+      <div class="square-icon">💌</div>
+      <div class="square-name">Messages</div>
+    </div>
+    <div class="square" data-target="pictures">
+      <div class="square-icon">📸</div>
+      <div class="square-name">Pictures</div>
+    </div>
+    <div class="square" data-target="lordsword">
+      <div class="square-icon">📖</div>
+      <div class="square-name">Lord's Word</div>
+    </div>
+  </div>
+
+  <!-- empty content containers -->
+  <div class="content" id="cake"></div>
+  <div class="content" id="messages"></div>
+  <div class="content" id="pictures"></div>
+  <div class="content" id="lordsword"></div>
+
+  <script>
+    const startBtn = document.getElementById('startBtn');
+    const grid = document.getElementById('grid');
+    const squares = document.querySelectorAll('.square');
+    const contents = document.querySelectorAll('.content');
+    const hiAra = document.getElementById('hiAra');
+    const happyBday = document.getElementById('happyBday');
+
+    startBtn.addEventListener('click', () => {
+      hiAra.classList.add('grow');
+      happyBday.classList.add('grow');
+      setTimeout(() => {
+        hiAra.classList.remove('grow');
+        happyBday.classList.remove('grow');
+        hiAra.classList.add('shrink');
+        happyBday.classList.add('shrink');
+      }, 400);
+
+      startBtn.style.opacity = '0';
+      setTimeout(() => {
+        startBtn.style.display = 'none';
+        grid.style.display = 'grid';
+      }, 500);
+    });
+
+    squares.forEach(square => {
+      square.addEventListener('click', () => {
+        const targetId = square.dataset.target;
+
+        // fade out greetings
+        hiAra.style.opacity = '0';
+        happyBday.style.opacity = '0';
+
+        grid.style.opacity = '0';
+        setTimeout(() => {
+          grid.style.display = 'none';
+          hiAra.style.display = 'none';
+          happyBday.style.display = 'none';
+
+          contents.forEach(c => c.style.display = 'none');
+
+          const section = document.getElementById(targetId);
+          section.innerHTML = ''; // clear
+
+          // decide text per section
+          let text = '';
+          if (targetId === 'cake') text = 'HAPPY 18TH BIRTHDAY';
+          if (targetId === 'messages') text = 'For you';
+          if (targetId === 'pictures') text = 'Memories';
+          if (targetId === 'lordsword') text = 'Jesus loves you';
+
+          // add the bubbly heading
+          const heading = document.createElement('h2');
+          heading.className = 'bubbly';
+          heading.textContent = text;
+          section.appendChild(heading);
+
+          // add the cake only in cake section
+          if (targetId === 'cake') {
+            const cakeHTML = `
+              <div class="cake-container">
+                <div class="plate"></div>
+                <div class="layer layer1"></div>
+                <div class="layer layer2"></div>
+                <div class="icing"></div>
+                <div class="candles">
+                  ${'<div class="candle"></div>'.repeat(18)}
+                </div>
+              </div>`;
+            section.insertAdjacentHTML('beforeend', cakeHTML);
+          }
+
+          section.style.display = 'block';
+        }, 500);
+      });
+    });
+
+    // falling emojis
+    const fallingContainer = document.getElementById('falling');
+    const emojis = ['🧸','🧸','🧸','🧸']; 
+    for(let i=0;i<40;i++){
+      const span=document.createElement('span');
+      span.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+      span.style.left=Math.random()*100+'%';
+      span.style.fontSize=(30+Math.random()*20)+'px';
+      span.style.transform=`translateY(${Math.random()*-100}vh)`; 
+      span.style.animationDuration=(10+Math.random()*10)+'s';
+      span.style.animationDelay=(Math.random()*5)+'s';
+      fallingContainer.appendChild(span);
+    }
+  </script>
+</body>
+</html>
